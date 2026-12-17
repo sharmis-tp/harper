@@ -1,0 +1,36 @@
+expr wh [whether, how, what, when]
+expr skip [account, all, both, earth, time, hit, contact, impact, m1, monday, tuesday, wednesday, thursday, friday, saturday, sunday]
+# `on` belongs to an adjunct here, not to `hinder`: `on one side`, `on the way`, `on the other hand`, `on the eastern front` ...
+expr obj ![
+    @wh, @skip,
+    (one [side, sides, end, ends, front, hand]),
+    (the [way, one, other]),
+    (the * front)
+]
+# `hindered on` after `be` or `sterically` is a passive or chemistry use, not a mistake.
+expr main <(![be, is, are, was, were, been, being, sterically] hindered on @obj), (hindered on)>
+
+let message "`hindered` doesn't take `on`. Drop `on`, or did you mean `hinged on` (depend on)?"
+let description "Flags `hindered on`, usually an intrusive `on` (as in `infringe on`) or a mistake for `hinged on`."
+let kind "Usage"
+let becomes ["hindered", "hinged on"]
+let strategy "MatchCase"
+
+test "The outage hindered on our ability to ship." "The outage hindered our ability to ship."
+
+# `on` starts a compound or an adjunct, or `hinder` is used correctly
+allows "It hindered on-site work."
+allows "The rain hindered on- farm work."
+allows "Traffic hindered on time deliveries."
+allows "Delays hindered on account of the weather."
+allows "The wall hindered on one side only."
+allows "The fog hindered on the way home."
+allows "Supply problems hindered on the eastern front."
+allows "It hindered on all fronts."
+allows "The pressure hindered us, on the other hand."
+allows "It hindered their work."
+# `whether`/`how`/`what`/`when` are handled by PastBeforeWh, which offers `hinged on` first
+allows "The case hindered on what the witness said."
+allows "The convoy was hindered on both sides."
+allows "The rotation is sterically hindered on one face."
+allows "Progress has been hindered on account of funding."

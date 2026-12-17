@@ -1,0 +1,34 @@
+expr wh [whether, how, what, when]
+expr skip [account, all, both, earth, time, hit, contact, impact, m1, monday, tuesday, wednesday, thursday, friday, saturday, sunday]
+# `on` belongs to an adjunct here, not to `hinder`: `on one side`, `on the way`, `on the other hand`, `on the eastern front` ...
+expr obj ![
+    @wh, @skip,
+    (one [side, sides, end, ends, front, hand]),
+    (the [way, one, other]),
+    (the * front)
+]
+expr main <(hinders on @obj), (hinders on)>
+
+let message "`hinders` doesn't take `on`. Drop `on`, or did you mean `hinges on` (depend on)?"
+let description "Flags `hinders on`, usually an intrusive `on` (as in `infringe on`) or a mistake for `hinges on`."
+let kind "Usage"
+let becomes ["hinders", "hinges on"]
+let strategy "MatchCase"
+
+test "The policy hinders on their oversight work." "The policy hinders their oversight work."
+test "At least for the eavesdropping law as it hinders on secretly recording." "At least for the eavesdropping law as it hinders secretly recording."
+test "THIS HINDERS ON THE PROJECT" "THIS HINDERS THE PROJECT"
+
+# `on` starts a compound or an adjunct, or `hinder` is used correctly
+allows "It hinders on-site work."
+allows "The rain hinders on- farm work."
+allows "Traffic hinders on time deliveries."
+allows "Delays hinders on account of the weather."
+allows "The wall hinders on one side only."
+allows "The fog hinders on the way home."
+allows "Supply problems hinders on the eastern front."
+allows "It hinders on all fronts."
+allows "The pressure hinders us, on the other hand."
+allows "It hinders their work."
+# `whether`/`how`/`what`/`when` are handled by ThirdPersSingBeforeWh, which offers `hinges on` first
+allows "At least for the eavesdropping law it hinders on how the recording was made."

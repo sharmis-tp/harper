@@ -1,0 +1,11 @@
+expr wh [whether, how, what, when]
+expr main <(hinders on @wh), (hinders on)>
+
+let message "Did you mean `hinges on` (depend on)? `hinders` doesn't take `on`."
+let description "Flags `hinders on` before `whether`, `how`, `what` or `when`, which is almost always a mistake for `hinges on`."
+let kind "Eggcorn"
+let becomes ["hinges on", "hinders"]
+let strategy "MatchCase"
+
+test "At least for the eavesdropping law it hinders on how the recording was made." "At least for the eavesdropping law it hinges on how the recording was made."
+allows "At least for the eavesdropping law it hinges on how the recording was made."

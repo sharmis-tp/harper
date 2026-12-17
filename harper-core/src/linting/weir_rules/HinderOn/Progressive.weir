@@ -1,0 +1,32 @@
+expr wh [whether, how, what, when]
+expr skip [account, all, both, earth, time, hit, contact, impact, m1, monday, tuesday, wednesday, thursday, friday, saturday, sunday]
+# `on` belongs to an adjunct here, not to `hinder`: `on one side`, `on the way`, `on the other hand`, `on the eastern front` ...
+expr obj ![
+    @wh, @skip,
+    (one [side, sides, end, ends, front, hand]),
+    (the [way, one, other]),
+    (the * front)
+]
+expr main <(hindering on @obj), (hindering on)>
+
+let message "`hindering` doesn't take `on`. Drop `on`, or did you mean `hinging on` (depend on)?"
+let description "Flags `hindering on`, usually an intrusive `on` (as in `infringe on`) or a mistake for `hinging on`."
+let kind "Usage"
+let becomes ["hindering", "hinging on"]
+let strategy "MatchCase"
+
+test "The bug is hindering on the release." "The bug is hindering the release."
+
+# `on` starts a compound or an adjunct, or `hinder` is used correctly
+allows "It hindering on-site work."
+allows "The rain hindering on- farm work."
+allows "Traffic hindering on time deliveries."
+allows "Delays hindering on account of the weather."
+allows "The wall hindering on one side only."
+allows "The fog hindering on the way home."
+allows "Supply problems hindering on the eastern front."
+allows "It hindering on all fronts."
+allows "The pressure hindering us, on the other hand."
+allows "It hindering their work."
+# `whether`/`how`/`what`/`when` are handled by ProgressiveBeforeWh, which offers `hinging on` first
+allows "Everything is hindering on when the funding arrives."

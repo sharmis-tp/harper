@@ -1,0 +1,32 @@
+expr wh [whether, how, what, when]
+expr skip [account, all, both, earth, time, hit, contact, impact, m1, monday, tuesday, wednesday, thursday, friday, saturday, sunday]
+# `on` belongs to an adjunct here, not to `hinder`: `on one side`, `on the way`, `on the other hand`, `on the eastern front` ...
+expr obj ![
+    @wh, @skip,
+    (one [side, sides, end, ends, front, hand]),
+    (the [way, one, other]),
+    (the * front)
+]
+expr main <(hinder on @obj), (hinder on)>
+
+let message "`hinder` doesn't take `on`. Drop `on`, or did you mean `hinge on` (depend on)?"
+let description "Flags `hinder on`, usually an intrusive `on` (as in `infringe on`) or a mistake for `hinge on`."
+let kind "Usage"
+let becomes ["hinder", "hinge on"]
+let strategy "MatchCase"
+
+test "Strict rules can hinder on the progress of new teams." "Strict rules can hinder the progress of new teams."
+
+# `on` starts a compound or an adjunct, or `hinder` is used correctly
+allows "It can hinder on-site work."
+allows "The rain hinder on- farm work."
+allows "Traffic hinder on time deliveries."
+allows "Delays hinder on account of the weather."
+allows "The wall hinder on one side only."
+allows "The fog hinder on the way home."
+allows "Supply problems hinder on the eastern front."
+allows "It hinder on all fronts."
+allows "The pressure hinder us, on the other hand."
+allows "It hinder their work."
+# `whether`/`how`/`what`/`when` are handled by LemmaBeforeWh, which offers `hinge on` first
+allows "The outcome may hinder on whether the bill passes."
